@@ -2,6 +2,8 @@
 
 ACJMR0104's DeepSeek Harness plugins.
 
+**English** | [简体中文](README.zh-CN.md)
+
 ## Plugins
 
 | Package | Description | Status |
@@ -23,6 +25,9 @@ Then enable **Session tools** in **Plugins**, and refresh the page.
 Desktop users: open **Plugins → Add plugin** and paste
 `@acjmr0104/dsh-session-tools`, then enable it.
 
+> `web` in `--profile web` is the profile name. The desktop app usually uses
+> `desktop`; replace it with your profile.
+
 ### From this GitHub repository (no npm)
 
 The plugin lives in a subdirectory, so a Git install pins both the release tag
@@ -37,6 +42,9 @@ You can also install the release tarball directly:
 ```sh
 dsh plugin --profile web add "https://github.com/ACJMR0104/dsh-plugin/releases/download/session-tools-v0.1.0/acjmr0104-dsh-session-tools-0.1.0.tgz"
 ```
+
+Desktop app: open **Plugins → Add plugin** and paste the same Git or tarball
+URL.
 
 The plugin is plain JavaScript, so a Git install needs no build script and no
 `allowBuilds` permission.
