@@ -1,0 +1,5 @@
+# Session Tools bundle: one Host row serving the delete route; the Client half
+# is discovered from the package's `dsh.client` declaration.
+- insert:
+    - id: session-tools
+      name: '@local/dsh-session-tools'

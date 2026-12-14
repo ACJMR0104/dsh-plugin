@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session tools",
+    "description": "Adds a danger-styled Delete action below Archive / Unarchive in each Session row menu. Unlike archiving, it permanently removes the Session log, its local files, and its workspace/archive records after asking for confirmation. Works for both archived and active Sessions; a Session that is currently running is stopped first."
+  }
+}

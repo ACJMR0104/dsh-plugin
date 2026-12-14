@@ -1,0 +1,66 @@
+{
+  "name": "@acjmr0104/dsh-session-tools",
+  "version": "0.1.0",
+  "description": "Permanent delete action for DSH Session rows, below Archive / Unarchive, with a confirmation dialog.",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "delete",
+    "archive"
+  ],
+  "author": "ACJMR0104",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ACJMR0104/dsh-plugin.git",
+    "directory": "packages/session-tools"
+  },
+  "homepage": "https://github.com/ACJMR0104/dsh-plugin/tree/main/packages/session-tools#readme",
+  "bugs": {
+    "url": "https://github.com/ACJMR0104/dsh-plugin/issues"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-react",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "dsh-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ACJMR0104's DeepSeek Harness plugins.",
+  "scripts": {
+    "test": "node --test packages/session-tools/test/*.test.mjs"
+  }
+}
