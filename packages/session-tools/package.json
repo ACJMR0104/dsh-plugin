@@ -1,6 +1,6 @@
 {
   "name": "@acjmr0104/dsh-session-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Permanent delete action for DSH Session rows, below Archive / Unarchive, with a confirmation dialog.",
   "type": "module",
   "publishConfig": {

@@ -6,7 +6,7 @@
  * The route is registered as an effect so uninstalling the bundle removes it.
  * The Client half owns the menu action and the confirmation dialog.
  *
- * @module @local/dsh-session-tools
+ * @module @acjmr0104/dsh-session-tools
  */
 
 import { readdir, rm } from 'node:fs/promises'

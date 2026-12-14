@@ -7,10 +7,10 @@
  * shipped UI. The dialog is rendered in `shell.overlay`, like the built-in
  * rename and archive confirmations.
  *
- * @module @local/dsh-session-tools/client
+ * @module @acjmr0104/dsh-session-tools/client
  */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-session-tools',
+  id: '@acjmr0104/dsh-session-tools',
   factory(require) {
     const React = require('react')
     const h = React.createElement

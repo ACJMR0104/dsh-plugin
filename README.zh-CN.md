@@ -29,14 +29,10 @@ dsh plugin --profile web add @acjmr0104/dsh-session-tools
 插件位于仓库子目录，所以 Git 安装需要同时固定 Release tag 和包目录：
 
 ```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#session-tools-v0.1.0&path:/packages/session-tools"
+dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#session-tools-v0.1.1&path:/packages/session-tools"
 ```
 
-也可以直接安装 Release 中的 `.tgz`：
-
-```sh
-dsh plugin --profile web add "https://github.com/ACJMR0104/dsh-plugin/releases/download/session-tools-v0.1.0/acjmr0104-dsh-session-tools-0.1.0.tgz"
-```
+也可以从 [Releases 页面](https://github.com/ACJMR0104/dsh-plugin/releases) 下载 `.tgz`。
 
 桌面版同样在 **插件 → 添加插件** 中粘贴上面的 Git 地址或 `.tgz` 地址。
 

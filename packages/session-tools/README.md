@@ -30,14 +30,11 @@ Then enable **Session tools** in the Plugins page and refresh the page.
 Pin the release tag and name the package directory:
 
 ```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#session-tools-v0.1.0&path:/packages/session-tools"
+dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#session-tools-v0.1.1&path:/packages/session-tools"
 ```
 
-Or install a release tarball:
-
-```sh
-dsh plugin --profile web add "https://github.com/ACJMR0104/dsh-plugin/releases/download/session-tools-v0.1.0/acjmr0104-dsh-session-tools-0.1.0.tgz"
-```
+Or download the `.tgz` from the
+[Releases page](https://github.com/ACJMR0104/dsh-plugin/releases).
 
 The package is plain JavaScript, so Git installs need neither a `prepare`
 build nor a pnpm `allowBuilds` entry.
