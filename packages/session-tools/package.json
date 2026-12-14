@@ -4,7 +4,8 @@
   "description": "Permanent delete action for DSH Session rows, below Archive / Unarchive, with a confirmation dialog.",
   "type": "module",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "exports": {
     ".": "./index.js",

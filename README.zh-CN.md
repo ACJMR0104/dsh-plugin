@@ -14,8 +14,6 @@ ACJMR0104 的 DeepSeek Harness 插件集合。
 
 ### 从 npm 安装
 
-尚未发布到 npm。发布后：
-
 ```sh
 dsh plugin --profile web add @acjmr0104/dsh-session-tools
 ```

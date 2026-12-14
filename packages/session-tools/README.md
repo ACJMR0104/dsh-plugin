@@ -17,8 +17,6 @@ confirmation, then removes the Session from DSH and from this computer.
 
 ### npm
 
-Not published to npm yet. Once it is:
-
 ```sh
 dsh plugin --profile web add @acjmr0104/dsh-session-tools
 ```

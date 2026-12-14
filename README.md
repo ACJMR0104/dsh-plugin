@@ -14,8 +14,6 @@ ACJMR0104's DeepSeek Harness plugins.
 
 ### From npm
 
-Not published to npm yet. Once it is:
-
 ```sh
 dsh plugin --profile web add @acjmr0104/dsh-session-tools
 ```
