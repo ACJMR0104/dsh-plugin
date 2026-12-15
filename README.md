@@ -13,7 +13,7 @@ ACJMR0104's DeepSeek Harness plugins.
 
 ## Install
 
-### From npm
+### Session tools
 
 ```sh
 dsh plugin --profile web add @acjmr0104/dsh-session-tools
@@ -27,24 +27,6 @@ Desktop users: open **Plugins → Add plugin** and paste
 > `web` in `--profile web` is the profile name. The desktop app usually uses
 > `desktop`; replace it with your profile.
 
-### From this GitHub repository (no npm)
-
-The plugin lives in a subdirectory, so a Git install pins both the release tag
-and the package directory:
-
-```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#session-tools-v0.1.1&path:/packages/session-tools"
-```
-
-You can also download the `.tgz` from the
-[Releases page](https://github.com/ACJMR0104/dsh-plugin/releases).
-
-Desktop app: open **Plugins → Add plugin** and paste the same Git or tarball
-URL.
-
-The plugin is plain JavaScript, so a Git install needs no build script and no
-`allowBuilds` permission.
-
 ### Side question
 
 The commands above install `session-tools`. The side-question package is
@@ -57,12 +39,6 @@ dsh plugin --profile web add @acjmr0104/dsh-side-question
 Then enable **Side question** in **Plugins**, and refresh the page.
 
 Desktop: **Plugins → Add plugin** → paste `@acjmr0104/dsh-side-question`.
-
-From this GitHub repository (no npm):
-
-```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#side-question-v0.1.0&path:/packages/side-question"
-```
 
 Open the right Sidebar, use its add/guide control, and choose **Side question**.
 

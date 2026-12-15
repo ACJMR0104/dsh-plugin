@@ -13,7 +13,7 @@ ACJMR0104 的 DeepSeek Harness 插件集合。
 
 ## 安装
 
-### 从 npm 安装
+### 会话工具
 
 ```sh
 dsh plugin --profile web add @acjmr0104/dsh-session-tools
@@ -24,20 +24,6 @@ dsh plugin --profile web add @acjmr0104/dsh-session-tools
 桌面版：打开 **插件 → 添加插件**，粘贴 `@acjmr0104/dsh-session-tools`，然后启用。
 
 > `--profile web` 里的 `web` 是 profile 名称。桌面版通常是 `desktop`，请换成你实际使用的 profile。
-
-### 从 GitHub 仓库安装（不需要 npm）
-
-插件位于仓库子目录，所以 Git 安装需要同时固定 Release tag 和包目录：
-
-```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#session-tools-v0.1.1&path:/packages/session-tools"
-```
-
-也可以从 [Releases 页面](https://github.com/ACJMR0104/dsh-plugin/releases) 下载 `.tgz`。
-
-桌面版同样在 **插件 → 添加插件** 中粘贴上面的 Git 地址或 `.tgz` 地址。
-
-插件是纯 JavaScript，Git 安装不需要构建脚本，也不需要 `allowBuilds` 权限。
 
 ### 侧问
 
@@ -50,12 +36,6 @@ dsh plugin --profile web add @acjmr0104/dsh-side-question
 然后在 **插件** 页面启用 **侧问**，并刷新页面。
 
 桌面版：**插件 → 添加插件** → 粘贴 `@acjmr0104/dsh-side-question`。
-
-从 GitHub 安装（不需要 npm）：
-
-```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#side-question-v0.1.0&path:/packages/side-question"
-```
 
 打开右侧 Sidebar，点击添加/引导按钮，选择 **侧问** 即可使用。
 

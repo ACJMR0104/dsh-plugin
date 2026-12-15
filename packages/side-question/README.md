@@ -25,12 +25,6 @@ dsh plugin --profile web add @acjmr0104/dsh-side-question
 
 Desktop: **Plugins → Add plugin** → paste `@acjmr0104/dsh-side-question`.
 
-From this GitHub repository (no npm):
-
-```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#side-question-v0.1.0&path:/packages/side-question"
-```
-
 ## Use
 
 1. Open the right Sidebar.

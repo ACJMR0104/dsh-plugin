@@ -15,8 +15,6 @@ confirmation, then removes the Session from DSH and from this computer.
 
 ## Install
 
-### npm
-
 ```sh
 dsh plugin --profile web add @acjmr0104/dsh-session-tools
 ```
@@ -24,20 +22,6 @@ dsh plugin --profile web add @acjmr0104/dsh-session-tools
 Desktop: **Plugins → Add plugin** → paste `@acjmr0104/dsh-session-tools`.
 
 Then enable **Session tools** in the Plugins page and refresh the page.
-
-### GitHub (monorepo package)
-
-Pin the release tag and name the package directory:
-
-```sh
-dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#session-tools-v0.1.1&path:/packages/session-tools"
-```
-
-Or download the `.tgz` from the
-[Releases page](https://github.com/ACJMR0104/dsh-plugin/releases).
-
-The package is plain JavaScript, so Git installs need neither a `prepare`
-build nor a pnpm `allowBuilds` entry.
 
 ## What it does
 
