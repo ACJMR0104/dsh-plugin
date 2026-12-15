@@ -9,6 +9,7 @@ ACJMR0104's DeepSeek Harness plugins.
 | Package | Description | Status |
 |---|---|---|
 | [`@acjmr0104/dsh-session-tools`](packages/session-tools) | Adds a permanent **Delete** action below Archive / Unarchive in the Session row menu, with a confirmation dialog. | Works on DSH 0.3.x |
+| [`@acjmr0104/dsh-side-question`](packages/side-question) | Adds a **Side question** tab to the right Sidebar: one tool-free, single-turn answer from the current session context, without interrupting the main task or writing session history. | Works on DSH 0.3.x |
 
 ## Install
 
@@ -44,12 +45,27 @@ URL.
 The plugin is plain JavaScript, so a Git install needs no build script and no
 `allowBuilds` permission.
 
+### Side question
+
+`@acjmr0104/dsh-side-question` is not published to npm yet. For now, install
+it from this checkout by pointing **Plugins → Add plugin** at the absolute path
+of `packages/side-question`, or from a terminal:
+
+```sh
+dsh plugin --profile desktop add "<absolute path to this repository>/packages/side-question"
+```
+
+Open the right Sidebar, use its add/guide control, and choose **Side
+question**. A release tag and npm install command will be added when the
+package is published.
+
 ## Repository layout
 
 ```text
 dsh-plugin/
 ├── packages/
-│   └── session-tools/    # @acjmr0104/dsh-session-tools
+│   ├── session-tools/    # @acjmr0104/dsh-session-tools
+│   └── side-question/    # @acjmr0104/dsh-side-question
 ├── package.json          # private monorepo root
 └── pnpm-workspace.yaml
 ```
@@ -58,10 +74,13 @@ dsh-plugin/
 
 ```sh
 # No dependencies are needed for the plugins themselves.
-node --test packages/session-tools/test/*.test.mjs
+node --test packages/*/test/*.test.mjs
 
-# Check the package that npm would publish.
+# Check the packages that npm would publish.
 cd packages/session-tools
+npm pack --dry-run
+
+cd ../side-question
 npm pack --dry-run
 ```
 
@@ -71,6 +90,11 @@ npm pack --dry-run
 confirmation. Its Host route is owner-only and validates the Session id, the
 JSONL backend, and the session-directory layout before removing anything.
 Read the package README before enabling it.
+
+`side-question` sends the current session's derived history and the question
+to the session's model provider through an owner-only Host route. It passes no
+tools, never appends to the session log, and keeps the thread only in the
+browser tab's memory. Read the package README before enabling it.
 
 ## License
 

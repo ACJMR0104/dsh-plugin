@@ -1,0 +1,5 @@
+# Side Question bundle: one Host row serving the ask route; the Client half
+# is discovered from the package's `dsh.client` declaration.
+- insert:
+    - id: side-question
+      name: '@acjmr0104/dsh-side-question'

@@ -9,6 +9,7 @@ ACJMR0104 的 DeepSeek Harness 插件集合。
 | 包 | 说明 | 状态 |
 |---|---|---|
 | [`@acjmr0104/dsh-session-tools`](packages/session-tools) | 在会话行菜单的 **归档 / 取消归档** 下方增加常驻的 **删除** 操作，带确认对话框。 | 适用于 DSH 0.3.x |
+| [`@acjmr0104/dsh-side-question`](packages/side-question) | 在右侧边栏增加 **侧问** 入口：复用当前会话上下文做一次无工具、单轮回答，不打断主任务，也不写入会话历史。 | 适用于 DSH 0.3.x |
 
 ## 安装
 
@@ -38,12 +39,25 @@ dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#se
 
 插件是纯 JavaScript，Git 安装不需要构建脚本，也不需要 `allowBuilds` 权限。
 
+### 侧问
+
+`@acjmr0104/dsh-side-question` 尚未发布到 npm。当前可以先从本仓库的本地目录安装：
+在 **插件 → 添加插件** 中填入本仓库 `packages/side-question` 的绝对路径，或者在终端执行：
+
+```sh
+dsh plugin --profile desktop add "<本仓库的绝对路径>/packages/side-question"
+```
+
+打开右侧 Sidebar，点击添加/引导按钮，选择 **侧问** 即可使用。发布到 npm 后会补上
+release tag 和 npm 安装命令。
+
 ## 仓库结构
 
 ```text
 dsh-plugin/
 ├── packages/
-│   └── session-tools/    # @acjmr0104/dsh-session-tools
+│   ├── session-tools/    # @acjmr0104/dsh-session-tools
+│   └── side-question/    # @acjmr0104/dsh-side-question
 ├── package.json          # 私有 monorepo 根
 └── pnpm-workspace.yaml
 ```
@@ -52,16 +66,21 @@ dsh-plugin/
 
 ```sh
 # 插件本身不需要安装任何依赖。
-node --test packages/session-tools/test/*.test.mjs
+node --test packages/*/test/*.test.mjs
 
 # 检查 npm 将发布的包内容。
 cd packages/session-tools
+npm pack --dry-run
+
+cd ../side-question
 npm pack --dry-run
 ```
 
 ## 安全说明
 
 `session-tools` 会在明确确认后永久删除本地会话数据。它的 Host 路由仅限 owner 调用，并在删除前校验会话 id、JSONL 后端和会话目录结构。启用前请先阅读该包的 README。
+
+`side-question` 会通过 owner-only 的 Host 路由把当前会话的派生历史和问题发送给当前会话所使用的模型供应商。它不传工具、不向会话日志追加任何事件，线程只保存在浏览器 tab 的内存中。启用前请先阅读该包的 README。
 
 ## 许可证
 

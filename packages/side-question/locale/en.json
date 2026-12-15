@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Side question",
+    "description": "Adds a Side question tab to the right sidebar. It reuses the current session context for one tool-free, single-turn model answer, streams the answer into an in-memory thread, and never interrupts the main task or writes the session history."
+  }
+}

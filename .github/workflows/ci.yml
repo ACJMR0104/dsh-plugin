@@ -13,7 +13,10 @@ jobs:
         with:
           node-version: 22
       - name: Test
-        run: node --test packages/session-tools/test/*.test.mjs
+        run: node --test packages/*/test/*.test.mjs
       - name: Check package contents
         working-directory: packages/session-tools
+        run: npm pack --dry-run
+      - name: Check side-question package contents
+        working-directory: packages/side-question
         run: npm pack --dry-run
