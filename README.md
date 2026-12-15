@@ -47,17 +47,24 @@ The plugin is plain JavaScript, so a Git install needs no build script and no
 
 ### Side question
 
-`@acjmr0104/dsh-side-question` is not published to npm yet. For now, install
-it from this checkout by pointing **Plugins → Add plugin** at the absolute path
-of `packages/side-question`, or from a terminal:
+The commands above install `session-tools`. The side-question package is
+installed separately:
 
 ```sh
-dsh plugin --profile desktop add "<absolute path to this repository>/packages/side-question"
+dsh plugin --profile web add @acjmr0104/dsh-side-question
 ```
 
-Open the right Sidebar, use its add/guide control, and choose **Side
-question**. A release tag and npm install command will be added when the
-package is published.
+Then enable **Side question** in **Plugins**, and refresh the page.
+
+Desktop: **Plugins → Add plugin** → paste `@acjmr0104/dsh-side-question`.
+
+From this GitHub repository (no npm):
+
+```sh
+dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#side-question-v0.1.0&path:/packages/side-question"
+```
+
+Open the right Sidebar, use its add/guide control, and choose **Side question**.
 
 ## Repository layout
 

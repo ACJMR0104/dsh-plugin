@@ -41,15 +41,23 @@ dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#se
 
 ### 侧问
 
-`@acjmr0104/dsh-side-question` 尚未发布到 npm。当前可以先从本仓库的本地目录安装：
-在 **插件 → 添加插件** 中填入本仓库 `packages/side-question` 的绝对路径，或者在终端执行：
+上面的命令安装的是 `session-tools`；侧问是单独的包：
 
 ```sh
-dsh plugin --profile desktop add "<本仓库的绝对路径>/packages/side-question"
+dsh plugin --profile web add @acjmr0104/dsh-side-question
 ```
 
-打开右侧 Sidebar，点击添加/引导按钮，选择 **侧问** 即可使用。发布到 npm 后会补上
-release tag 和 npm 安装命令。
+然后在 **插件** 页面启用 **侧问**，并刷新页面。
+
+桌面版：**插件 → 添加插件** → 粘贴 `@acjmr0104/dsh-side-question`。
+
+从 GitHub 安装（不需要 npm）：
+
+```sh
+dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#side-question-v0.1.0&path:/packages/side-question"
+```
+
+打开右侧 Sidebar，点击添加/引导按钮，选择 **侧问** 即可使用。
 
 ## 仓库结构
 

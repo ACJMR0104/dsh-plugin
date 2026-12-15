@@ -17,16 +17,19 @@ The prompt and thread contract are inspired by the `/btw` side question in
 
 ## Install
 
-Not published to npm yet. For now, install this checkout from **Plugins → Add
-plugin** by pointing at the absolute path of `packages/side-question`, or from a
-terminal:
+From npm:
 
 ```sh
-dsh plugin --profile desktop add "<absolute path to this repository>/packages/side-question"
+dsh plugin --profile web add @acjmr0104/dsh-side-question
 ```
 
-Once published, the package name will be
-`@acjmr0104/dsh-side-question`.
+Desktop: **Plugins → Add plugin** → paste `@acjmr0104/dsh-side-question`.
+
+From this GitHub repository (no npm):
+
+```sh
+dsh plugin --profile web add "git+https://github.com/ACJMR0104/dsh-plugin.git#side-question-v0.1.0&path:/packages/side-question"
+```
 
 ## Use
 
