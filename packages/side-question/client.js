@@ -9,6 +9,7 @@ window.__ModuleLoader__.load({
   id: '@acjmr0104/dsh-side-question',
   factory(require) {
     const React = require('react')
+    const MarkdownText = require('@deepseek-ai/dsh-client-ui-primitives').MarkdownText
     const h = React.createElement
     const NS = 'side-question'
     const TAB_ID = '@acjmr0104/dsh-side-question'
@@ -143,7 +144,7 @@ window.__ModuleLoader__.load({
 .sq-answer-block{display:flex;flex-direction:column;gap:4px;align-items:stretch}
 .sq-role{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary,#888)}
 .sq-question-text{max-width:100%;padding:8px 10px;border-radius:12px;background:rgba(128,128,128,.14);color:var(--dsw-alias-label-primary,#e8e8e8);white-space:pre-wrap;overflow-wrap:anywhere}
-.sq-answer-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.sq-answer-text{min-width:0;overflow-wrap:anywhere}
 .sq-status{font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary,#a8a8a8)}
 .sq-turn-error{font-size:12px;line-height:18px;color:var(--dsw-alias-state-error-primary,#f25a5a);white-space:pre-wrap;overflow-wrap:anywhere}
 .sq-composer{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--dsw-alias-border-l3,rgba(128,128,128,.22))}
@@ -172,6 +173,25 @@ window.__ModuleLoader__.load({
       const scrollRef = React.useRef(null)
       const inputRef = React.useRef(null)
       const busy = turns.some(turn => turn.phase === 'running')
+      const markdownLabels = React.useMemo(() => ({
+        code: {
+          copyLabel: t('copy'),
+          copiedLabel: t('copied'),
+          toolbarLabels: {
+            codeLabel: t('codeBlock.title'),
+            wrapLabel: t('codeBlock.wrap'),
+            unwrapLabel: t('codeBlock.unwrap'),
+          },
+        },
+        footnotes: t('markdown.footnotes'),
+      }), [
+        t('copy'),
+        t('copied'),
+        t('codeBlock.title'),
+        t('codeBlock.wrap'),
+        t('codeBlock.unwrap'),
+        t('markdown.footnotes'),
+      ])
 
       React.useEffect(() => {
         generationRef.current += 1
@@ -383,7 +403,14 @@ window.__ModuleLoader__.load({
           h('div', { className: 'sq-question-text' }, turn.question)),
         h('div', { className: 'sq-answer-block' },
           h('div', { className: 'sq-role' }, t('role.side')),
-          turn.answer !== '' ? h('div', { className: 'sq-answer-text' }, turn.answer) : null,
+          turn.answer !== ''
+            ? h('div', { className: 'sq-answer-text' },
+              h(MarkdownText, {
+                text: turn.answer,
+                streaming: turn.phase === 'running',
+                labels: markdownLabels,
+              }))
+            : null,
           turn.phase === 'running' ? h('div', { className: 'sq-status', role: 'status' }, t('status.thinking')) : null,
           turn.phase === 'cancelled' ? h('div', { className: 'sq-status' }, t('status.cancelled')) : null,
           turn.phase === 'failed'

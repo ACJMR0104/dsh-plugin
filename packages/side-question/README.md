@@ -45,6 +45,8 @@ panel for the Session that owns the right Sidebar.
   in-flight calls are named in the prompt as not yet available.
 - Calls `llm.stream` without a `tools` field, with the current provider/model
   configuration, and streams text deltas back over an owner-only NDJSON route.
+- Renders answers as Markdown, including headings, lists, tables, links, and
+  code blocks, while the question itself stays plain text.
 - Never appends a Session event. The answer is not in the Session history and is
   not included in the main Session's token accounting.
 - Keeps a follow-up thread in the browser tab's memory. Each follow-up carries
@@ -60,9 +62,9 @@ panel for the Session that owns the right Sidebar.
 - Only live Sessions are supported; an unloaded Session reports that it is not
   active. A completely blank Session may need a model selection or a first
   message before a side question can run.
-- The current version has no "send to chat" action, no copy button, and no
-  dedicated menu or keyboard command; it is opened from the right Sidebar's
-  guide.
+- The current version has no "send to chat" action, no whole-answer copy button,
+  and no dedicated menu or keyboard command; it is opened from the right
+  Sidebar's guide. Rendered code blocks keep the shared Markdown copy control.
 - The full derived history is sent to the model. Very long Sessions can hit the
   provider's context limit; use the main Session's compaction first.
 - The side call is a separate model request and is billed by the provider even

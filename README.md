@@ -9,7 +9,7 @@ ACJMR0104's DeepSeek Harness plugins.
 | Package | Description | Status |
 |---|---|---|
 | [`@acjmr0104/dsh-session-tools`](packages/session-tools) | Adds a permanent **Delete** action below Archive / Unarchive in the Session row menu, with a confirmation dialog. | Works on DSH 0.3.x |
-| [`@acjmr0104/dsh-side-question`](packages/side-question) | Adds a **Side question** tab to the right Sidebar: one tool-free, single-turn answer from the current session context, without interrupting the main task or writing session history. | Works on DSH 0.3.x |
+| [`@acjmr0104/dsh-side-question`](packages/side-question) | Adds a **Side question** tab to the right Sidebar: one tool-free, single-turn Markdown answer from the current session context, without interrupting the main task or writing session history. | Works on DSH 0.3.x |
 
 ## Install
 

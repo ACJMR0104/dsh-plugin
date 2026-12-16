@@ -9,7 +9,7 @@ ACJMR0104 的 DeepSeek Harness 插件集合。
 | 包 | 说明 | 状态 |
 |---|---|---|
 | [`@acjmr0104/dsh-session-tools`](packages/session-tools) | 在会话行菜单的 **归档 / 取消归档** 下方增加常驻的 **删除** 操作，带确认对话框。 | 适用于 DSH 0.3.x |
-| [`@acjmr0104/dsh-side-question`](packages/side-question) | 在右侧边栏增加 **侧问** 入口：复用当前会话上下文做一次无工具、单轮回答，不打断主任务，也不写入会话历史。 | 适用于 DSH 0.3.x |
+| [`@acjmr0104/dsh-side-question`](packages/side-question) | 在右侧边栏增加 **侧问** 入口：复用当前会话上下文做一次无工具、单轮 Markdown 回答，不打断主任务，也不写入会话历史。 | 适用于 DSH 0.3.x |
 
 ## 安装
 

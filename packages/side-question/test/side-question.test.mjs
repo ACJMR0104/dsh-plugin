@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { runInNewContext } from 'node:vm'
 
 import {
   SideQuestionFailure,
@@ -257,4 +259,128 @@ test('runSideQuestion falls back to completed text blocks when no deltas arrive'
   }
   const result = await runSideQuestion({ stream: () => blocks(), options: {} })
   assert.deepEqual(result, { answer: 'fallback' })
+})
+
+/**
+ * Load the browser client in a VM with just enough React and Cordis surface to
+ * inspect the answer tree without a browser.
+ */
+function loadClientWithTurn(turn) {
+  const MarkdownText = function MarkdownText() {}
+  const states = [[turn], '', '']
+  let stateIndex = 0
+  let registration
+  let slotComponent
+  const React = {
+    createElement(type, props, ...children) {
+      return { type, props: { ...(props ?? {}), children } }
+    },
+    useState(initial) {
+      const value = stateIndex < states.length ? states[stateIndex] : initial
+      stateIndex += 1
+      return [value, () => {}]
+    },
+    useRef(initial) {
+      return { current: initial }
+    },
+    useEffect() {},
+    useMemo(factory) {
+      return factory()
+    },
+  }
+  const t = key => key
+  const dispose = () => {}
+  const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+  runInNewContext(source, {
+    window: { __ModuleLoader__: { load(value) { registration = value } } },
+    console,
+  })
+  const plugin = registration.factory(specifier => {
+    if (specifier === 'react') return React
+    if (specifier === '@deepseek-ai/dsh-client-ui-primitives') return { MarkdownText }
+    throw new Error(`unexpected require: ${specifier}`)
+  })
+  const scope = {
+    effect(callback) {
+      callback()
+      return dispose
+    },
+    sidebarRightTabs: { register() { return dispose } },
+    slots: {
+      inject(_name, callback) {
+        callback()
+      },
+      register(_options, component) {
+        slotComponent = component
+        return dispose
+      },
+    },
+  }
+  plugin.apply({
+    locale: {
+      bind() { return t },
+      register() { return dispose },
+    },
+    effect(callback) {
+      callback()
+      return dispose
+    },
+    inject(_names, callback) {
+      callback(scope)
+    },
+  })
+  stateIndex = 0
+  return {
+    tree: slotComponent({
+      sessionId: 'session-1',
+      useTabInfo: () => ({ tab: { signal: undefined } }),
+    }),
+    MarkdownText,
+  }
+}
+
+function elements(node, result = []) {
+  if (Array.isArray(node)) {
+    for (const child of node) elements(child, result)
+    return result
+  }
+  if (node === null || typeof node !== 'object') return result
+  result.push(node)
+  elements(node.props?.children, result)
+  return result
+}
+
+test('client renders completed and streaming answers with MarkdownText', () => {
+  const completed = loadClientWithTurn({
+    id: 'turn-1',
+    question: '**Question**',
+    answer: '**Bold answer**',
+    phase: 'completed',
+  })
+  const answer = elements(completed.tree).find(node => node.type === completed.MarkdownText)
+  assert.ok(answer)
+  assert.equal(answer.props.text, '**Bold answer**')
+  assert.equal(answer.props.streaming, false)
+  assert.equal(answer.props.labels.code.copyLabel, 'copy')
+  assert.equal(answer.props.labels.code.copiedLabel, 'copied')
+  assert.equal(answer.props.labels.code.toolbarLabels.codeLabel, 'codeBlock.title')
+  assert.equal(answer.props.labels.code.toolbarLabels.wrapLabel, 'codeBlock.wrap')
+  assert.equal(answer.props.labels.code.toolbarLabels.unwrapLabel, 'codeBlock.unwrap')
+  assert.equal(answer.props.labels.footnotes, 'markdown.footnotes')
+
+  const question = elements(completed.tree).find(node => node.props?.className === 'sq-question-text')
+  assert.deepEqual(question.props.children, ['**Question**'])
+  const answerBox = elements(completed.tree).find(node => node.props?.className === 'sq-answer-text')
+  assert.equal(answerBox.props.children[0], answer)
+
+  const streaming = loadClientWithTurn({
+    id: 'turn-2',
+    question: 'q',
+    answer: '**Partial',
+    phase: 'running',
+  })
+  const partial = elements(streaming.tree).find(node => node.type === streaming.MarkdownText)
+  assert.ok(partial)
+  assert.equal(partial.props.streaming, true)
+  assert.equal(partial.props.text, '**Partial')
 })
