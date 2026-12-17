@@ -290,6 +290,7 @@ function loadClientWithTurn(turn) {
   }
   const t = key => key
   const dispose = () => {}
+  let tabType
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
   runInNewContext(source, {
     window: { __ModuleLoader__: { load(value) { registration = value } } },
@@ -305,7 +306,12 @@ function loadClientWithTurn(turn) {
       callback()
       return dispose
     },
-    sidebarRightTabs: { register() { return dispose } },
+    sidebarRightTabs: {
+      register(options) {
+        tabType = options
+        return dispose
+      },
+    },
     slots: {
       inject(_name, callback) {
         callback()
@@ -336,6 +342,7 @@ function loadClientWithTurn(turn) {
       useTabInfo: () => ({ tab: { signal: undefined } }),
     }),
     MarkdownText,
+    tabType,
   }
 }
 
@@ -383,4 +390,16 @@ test('client renders completed and streaming answers with MarkdownText', () => {
   assert.ok(partial)
   assert.equal(partial.props.streaming, true)
   assert.equal(partial.props.text, '**Partial')
+})
+
+test('client tab type allows multiple independent Side question tabs', () => {
+  const client = loadClientWithTurn({
+    id: 'turn-multiple',
+    question: 'q',
+    answer: 'a',
+    phase: 'completed',
+  })
+  assert.equal(client.tabType.id, '@acjmr0104/dsh-side-question')
+  assert.equal(client.tabType.kind, 'side-question')
+  assert.equal(client.tabType.multiple, true)
 })

@@ -471,6 +471,7 @@ window.__ModuleLoader__.load({
           scope.effect(() => scope.sidebarRightTabs.register({
             id: TAB_ID,
             kind: KIND,
+            multiple: true,
             keepMounted: true,
             title: () => t('tab.title'),
             guide: [{

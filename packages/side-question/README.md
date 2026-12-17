@@ -32,6 +32,8 @@ Desktop: **Plugins → Add plugin** → paste `@acjmr0104/dsh-side-question`.
 3. Ask a question. `Enter` sends; `Shift+Enter` adds a newline.
 4. Follow-ups quote recent completed pairs. **Stop** cancels the current answer;
    **New topic** clears the thread.
+5. Use the right Sidebar's add control and choose **Side question** again to
+   open another tab. Each Side question tab keeps its own thread.
 
 The tab is one of the right Sidebar's tab types. Opening it adds a side-question
 panel for the Session that owns the right Sidebar.
@@ -52,6 +54,8 @@ panel for the Session that owns the right Sidebar.
 - Keeps a follow-up thread in the browser tab's memory. Each follow-up carries
   the last four completed pairs within 24,000 characters, with each prior answer
   clipped to 8,000 characters; older pairs are counted as omitted.
+- Supports multiple independent Side question tabs in the same Session. Each
+  tab owns its own thread, draft, and in-flight answer.
 - Lets the main task keep running. The side call does not cancel, pause, or
   resume the main Agent.
 
