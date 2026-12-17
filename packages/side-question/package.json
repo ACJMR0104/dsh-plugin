@@ -1,6 +1,6 @@
 {
   "name": "@acjmr0104/dsh-side-question",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Ephemeral side questions in the DSH right sidebar: one tool-free, single-turn answer from the current session context, without interrupting the main task or writing session history.",
   "type": "module",
   "publishConfig": {
